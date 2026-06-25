@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types'
+
 function MascotaCard({
   nombre,
   raza,
@@ -38,6 +40,26 @@ function MascotaCard({
       </button>
     </article>
   )
+}
+
+MascotaCard.propTypes = {
+  nombre: PropTypes.string,
+  raza: PropTypes.string,
+  edad: PropTypes.number,
+  especie: PropTypes.oneOf(['Perro', 'Gato', 'Otro']),
+  descripcion: PropTypes.string,
+  caracteristicas: PropTypes.arrayOf(PropTypes.string),
+  adopcionUrgente: PropTypes.bool,
+}
+
+MascotaCard.defaultProps = {
+  nombre: 'Sin nombre',
+  raza: 'Sin raza',
+  edad: 0,
+  especie: 'Otro',
+  descripcion: 'Sin descripción disponible.',
+  caracteristicas: [],
+  adopcionUrgente: false,
 }
 
 export default MascotaCard

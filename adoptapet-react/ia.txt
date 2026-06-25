@@ -13,3 +13,13 @@ prompt 2: ajusta la tipografia y colores.
 hazla mas calidad y sentimental.
 
 sugerencia: fue de gran utilidad, ya que pude hacer los ajustes necesarios.
+
+etapa 2:
+
+Prompt: crea src, components y mascotard.jsx
+el componente recibe props: nombre, raza, edad, especie, descripcion y caracteristicas.
+muestra la informacion visual y ordenanda, el estilo debe quedar diferencia segun la especie.
+
+sugerencia: fue un poco util, pero se debio a que fui un poco ambiguo en mis instrucciones
+
+iteraccion: 

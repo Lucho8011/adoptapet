@@ -2,6 +2,8 @@ function FiltroEspecie({
   especies,
   filtroEspecie,
   onFiltroChange,
+  busqueda,
+  onBusquedaChange,
   soloUrgentes,
   onSoloUrgentesChange,
   totalMascotas,
@@ -22,6 +24,17 @@ function FiltroEspecie({
             </option>
           ))}
         </select>
+      </div>
+      <div className="filters__group">
+        <label htmlFor="busqueda">Buscar por nombre</label>
+        <input
+          id="busqueda"
+          type="search"
+          value={busqueda}
+          onChange={(event) => onBusquedaChange(event.target.value)}
+          placeholder="Ej: Luna"
+          maxLength={40}
+        />
       </div>
       <label className="filters__toggle">
         <input

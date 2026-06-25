@@ -7,6 +7,15 @@ import './App.css'
 function App() {
   const [filtroEspecie, setFiltroEspecie] = useState('Todas')
   const [soloUrgentes, setSoloUrgentes] = useState(false)
+  const [busqueda, setBusqueda] = useState('')
+
+  const normalizarTexto = (texto) =>
+    texto
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu, '')
+      .trim()
+      .slice(0, 40)
 
   const especies = useMemo(() => {
     const base = new Set(mascotas.map((mascota) => mascota.especie))
@@ -14,13 +23,17 @@ function App() {
   }, [])
 
   const mascotasFiltradas = useMemo(() => {
+    const busquedaNormalizada = normalizarTexto(busqueda)
     return mascotas.filter((mascota) => {
       const coincideEspecie =
         filtroEspecie === 'Todas' || mascota.especie === filtroEspecie
       const coincideUrgente = !soloUrgentes || mascota.adopcionUrgente
-      return coincideEspecie && coincideUrgente
+      const coincideNombre = busquedaNormalizada
+        ? normalizarTexto(mascota.nombre).includes(busquedaNormalizada)
+        : true
+      return coincideEspecie && coincideUrgente && coincideNombre
     })
-  }, [filtroEspecie, soloUrgentes])
+  }, [filtroEspecie, soloUrgentes, busqueda])
 
   return (
     <div className="app">
@@ -60,6 +73,8 @@ function App() {
         especies={especies}
         filtroEspecie={filtroEspecie}
         onFiltroChange={setFiltroEspecie}
+        busqueda={busqueda}
+        onBusquedaChange={setBusqueda}
         soloUrgentes={soloUrgentes}
         onSoloUrgentesChange={setSoloUrgentes}
         totalMascotas={mascotas.length}
