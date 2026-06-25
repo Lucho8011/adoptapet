@@ -22,4 +22,3 @@ muestra la informacion visual y ordenanda, el estilo debe quedar diferencia segu
 
 sugerencia: fue un poco util, pero se debio a que fui un poco ambiguo en mis instrucciones
 
-iteraccion: 
