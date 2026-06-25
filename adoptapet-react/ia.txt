@@ -1,0 +1,15 @@
+etapa 1: 
+
+Prompt: haz una aplicacion web spa, simple segura, par un refugio animal , que permita ver las mascotas, distinguir su especie y resaltar los casos de adopcion mas urgente.
+
+Crea la carpeta src/data/ y dentro el archivo mascotas.js. 
+
+los datos de las mascotas estan en el archivo "mascotas.txt".
+
+sugerencia: fue util y me sirvio como base para iterar con ajuste pequeños como tipografia y colores. 
+
+prompt 2: ajusta la tipografia y colores.
+
+hazla mas calidad y sentimental.
+
+sugerencia: fue de gran utilidad, ya que pude hacer los ajustes necesarios.
