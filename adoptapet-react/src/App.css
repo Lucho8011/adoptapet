@@ -162,6 +162,18 @@ select {
   box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.2), var(--shadow-soft);
 }
 
+.card--perro {
+  border-left: 4px solid #f59e0b;
+}
+
+.card--gato {
+  border-left: 4px solid #8b5cf6;
+}
+
+.card--otro {
+  border-left: 4px solid #10b981;
+}
+
 .card__header {
   display: flex;
   justify-content: space-between;

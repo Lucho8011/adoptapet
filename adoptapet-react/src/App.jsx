@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 import { mascotas } from './data/mascotas'
+import FiltroEspecie from './components/FiltroEspecie'
+import ListaMascotas from './components/ListaMascotas'
 import './App.css'
 
 function App() {
@@ -54,65 +56,17 @@ function App() {
         </div>
       </header>
 
-      <section className="filters" aria-label="Filtrar mascotas">
-        <div className="filters__group">
-          <label htmlFor="especie">Especie</label>
-          <select
-            id="especie"
-            value={filtroEspecie}
-            onChange={(event) => setFiltroEspecie(event.target.value)}
-          >
-            {especies.map((especie) => (
-              <option key={especie} value={especie}>
-                {especie}
-              </option>
-            ))}
-          </select>
-        </div>
-        <label className="filters__toggle">
-          <input
-            type="checkbox"
-            checked={soloUrgentes}
-            onChange={(event) => setSoloUrgentes(event.target.checked)}
-          />
-          <span>Solo adopción urgente</span>
-        </label>
-        <p className="filters__summary">
-          Mostrando {mascotasFiltradas.length} de {mascotas.length} mascotas.
-        </p>
-      </section>
+      <FiltroEspecie
+        especies={especies}
+        filtroEspecie={filtroEspecie}
+        onFiltroChange={setFiltroEspecie}
+        soloUrgentes={soloUrgentes}
+        onSoloUrgentesChange={setSoloUrgentes}
+        totalMascotas={mascotas.length}
+        totalFiltradas={mascotasFiltradas.length}
+      />
 
-      <section className="grid" aria-live="polite">
-        {mascotasFiltradas.map((mascota) => (
-          <article
-            key={mascota.id}
-            className={`card ${mascota.adopcionUrgente ? 'card--urgent' : ''}`}
-          >
-            <div className="card__header">
-              <div>
-                <p className="card__species">{mascota.especie}</p>
-                <h3>{mascota.nombre}</h3>
-                <p className="card__breed">{mascota.raza}</p>
-              </div>
-              {mascota.adopcionUrgente && (
-                <span className="card__badge" aria-label="Adopción urgente">
-                  Urgente
-                </span>
-              )}
-            </div>
-            <p className="card__description">{mascota.descripcion}</p>
-            <p className="card__meta">Edad: {mascota.edad} años</p>
-            <ul className="card__tags">
-              {mascota.caracteristicas.map((caracteristica) => (
-                <li key={caracteristica}>{caracteristica}</li>
-              ))}
-            </ul>
-            <button className="secondary" type="button">
-              Conocer a {mascota.nombre}
-            </button>
-          </article>
-        ))}
-      </section>
+      <ListaMascotas mascotas={mascotasFiltradas} />
 
       <section className="info" aria-label="Proceso de adopción">
         <div>
